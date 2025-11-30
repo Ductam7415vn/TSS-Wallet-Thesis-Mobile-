@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">SS Wallet Thesis</string>
+
+    <!-- User Feature -->
+    <string name="users">Users</string>
+    <string name="user_avatar">User Avatar</string>
+    <string name="no_users">No users found</string>
+    <string name="retry">Retry</string>
+
+    <!-- Setup/KeyGen Feature -->
+    <string name="setup">Wallet Setup</string>
+    <string name="start_keygen">Create Wallet</string>
+    <string name="keygen_in_progress">Creating Secure Wallet...</string>
+    <string name="keygen_success">Wallet Created!</string>
+    <string name="keygen_failed">Setup Failed</string>
+
+    <!-- Auth/PIN Feature -->
+    <string name="create_pin">Create PIN</string>
+    <string name="confirm_pin">Confirm PIN</string>
+    <string name="enter_6_digit_pin">Enter a 6-digit PIN to secure your wallet</string>
+    <string name="enter_pin_again">Enter your PIN again to confirm</string>
+    <string name="saving">Saving…</string>
+    <string name="pin_created">PIN Created</string>
+    <string name="pin_setup_success">Your wallet is now secured</string>
+    <string name="enable_biometric">Enable Biometric?</string>
+    <string name="biometric_prompt">Use fingerprint or face to unlock your wallet</string>
+    <string name="welcome_back">Welcome Back</string>
+    <string name="enter_pin_to_unlock">Enter your PIN to unlock</string>
+    <string name="biometric_title">Unlock SS Wallet</string>
+    <string name="biometric_subtitle">Authenticate to continue</string>
+    <string name="use_pin">Use PIN</string>
+    <string name="use_fingerprint">Use Biometric</string>
+    <string name="wrong_pin">Wrong PIN</string>
+    <string name="attempts_remaining">%d attempts remaining</string>
+    <string name="too_many_attempts">Too Many Attempts</string>
+    <string name="lockout_message">Please try again in 5 minutes</string>
+    <string name="pins_do_not_match">PINs do not match</string>
+    <string name="use_biometric">Use Biometric</string>
+    <string name="skip">Skip</string>
+</resources>
