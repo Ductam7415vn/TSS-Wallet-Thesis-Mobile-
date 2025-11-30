@@ -572,6 +572,7 @@ const val BACKEND_URL = "http://192.168.1.100:8080"
 | `.claude/docs/API_REFERENCE.md` | Full API documentation |
 | `.claude/docs/FILE_MAP.md` | Quick file reference |
 | `.claude/docs/ROADMAP.md` | Detailed project roadmap |
+| `.claude/docs/PRODUCTION_ROADMAP.md` | **MVP to Production migration guide** |
 
 ---
 
