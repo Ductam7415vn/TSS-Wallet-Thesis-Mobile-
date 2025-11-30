@@ -65,10 +65,17 @@ interface E2ECrypto {
 
 /**
  * E2E Key Pair
+ *
+ * @param publicKey The public key bytes
+ * @param privateKey The private key bytes (empty if stored in keystore)
+ * @param alias Optional keystore alias (for hardware-backed keys)
+ * @param isHardwareBacked Whether the key is hardware-backed
  */
 data class E2EKeyPair(
     val publicKey: ByteArray,
-    val privateKey: ByteArray
+    val privateKey: ByteArray,
+    val alias: String? = null,
+    val isHardwareBacked: Boolean = false
 ) {
     /**
      * Get public key as Base64 string
@@ -80,12 +87,16 @@ data class E2EKeyPair(
         if (javaClass != other?.javaClass) return false
         other as E2EKeyPair
         return publicKey.contentEquals(other.publicKey) &&
-                privateKey.contentEquals(other.privateKey)
+                privateKey.contentEquals(other.privateKey) &&
+                alias == other.alias &&
+                isHardwareBacked == other.isHardwareBacked
     }
 
     override fun hashCode(): Int {
         var result = publicKey.contentHashCode()
         result = 31 * result + privateKey.contentHashCode()
+        result = 31 * result + (alias?.hashCode() ?: 0)
+        result = 31 * result + isHardwareBacked.hashCode()
         return result
     }
 }

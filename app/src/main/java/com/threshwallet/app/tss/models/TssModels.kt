@@ -16,6 +16,7 @@ package com.threshwallet.app.tss.models
  * Configuration for KeyGen session
  */
 data class KeyGenConfig(
+    val sessionId: String,
     val partyId: String,
     val partyIds: List<String>,
     val threshold: Int,
@@ -40,8 +41,10 @@ data class KeyGenConfig(
  * Configuration for Signing session
  */
 data class SigningConfig(
+    val sessionId: String,
     val partyId: String,
     val partyIds: List<String>,
+    val threshold: Int,
     val shareData: ByteArray,
     val messageHash: ByteArray
 ) {
@@ -57,15 +60,19 @@ data class SigningConfig(
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
         other as SigningConfig
-        return partyId == other.partyId &&
+        return sessionId == other.sessionId &&
+                partyId == other.partyId &&
                 partyIds == other.partyIds &&
+                threshold == other.threshold &&
                 shareData.contentEquals(other.shareData) &&
                 messageHash.contentEquals(other.messageHash)
     }
 
     override fun hashCode(): Int {
-        var result = partyId.hashCode()
+        var result = sessionId.hashCode()
+        result = 31 * result + partyId.hashCode()
         result = 31 * result + partyIds.hashCode()
+        result = 31 * result + threshold.hashCode()
         result = 31 * result + shareData.contentHashCode()
         result = 31 * result + messageHash.contentHashCode()
         return result

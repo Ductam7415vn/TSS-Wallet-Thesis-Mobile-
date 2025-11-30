@@ -15,6 +15,8 @@ import com.threshwallet.app.tss.engine.TssEngineMode
 import com.threshwallet.app.tss.relay.RelayApiService
 import com.threshwallet.app.tss.relay.RelayRepository
 import com.threshwallet.app.tss.relay.RelayRepositoryImpl
+import com.threshwallet.app.tss.coordinator.TssCoordinator
+import com.threshwallet.app.tss.coordinator.TssCoordinatorFactory
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -203,5 +205,27 @@ object TssModule {
             TssEngineMode.SERVER_SIDE -> serverSideTssEngine
             else -> TssEngineFactory.getInstance(mode)
         }
+    }
+
+    // ============================================================
+    // TSS COORDINATOR
+    // ============================================================
+
+    /**
+     * TSS Coordinator
+     * Orchestrates MPC sessions using TssEngine and RelayRepository
+     */
+    @Provides
+    @Singleton
+    fun provideTssCoordinator(
+        tssEngine: TssEngine,
+        relayRepository: RelayRepository,
+        @Named("deviceId") deviceId: String
+    ): TssCoordinator {
+        return TssCoordinatorFactory.create(
+            tssEngine = tssEngine,
+            relayRepository = relayRepository,
+            deviceId = deviceId
+        )
     }
 }
