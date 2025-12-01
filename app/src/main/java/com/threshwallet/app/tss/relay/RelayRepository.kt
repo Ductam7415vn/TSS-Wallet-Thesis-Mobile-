@@ -337,7 +337,11 @@ class RelayRepositoryImpl(
                 // Acknowledge messages
                 body.messages.forEach { msg ->
                     try {
-                        relayApiService.acknowledgeMessage(msg.messageId)
+                        val ackRequest = RelayAckRequest(
+                            messageId = msg.messageId,
+                            deviceId = deviceId
+                        )
+                        relayApiService.acknowledgeMessage(ackRequest)
                     } catch (e: Exception) {
                         Log.w(TAG, "Failed to ack message: ${msg.messageId}")
                     }
@@ -363,11 +367,8 @@ class RelayRepositoryImpl(
                 val body = response.body()
                     ?: return Result.failure(TssException("Empty response"))
 
-                val publicKeyBase64 = body["publicKey"]
-                    ?: return Result.failure(TssException("No publicKey in response"))
-
                 val publicKey = android.util.Base64.decode(
-                    publicKeyBase64,
+                    body.publicKey,
                     android.util.Base64.NO_WRAP
                 )
 

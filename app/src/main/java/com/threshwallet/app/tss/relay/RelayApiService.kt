@@ -42,10 +42,10 @@ interface RelayApiService {
     /**
      * Get peer device's public key for E2E encryption
      */
-    @GET("relay/device/{deviceId}/publicKey")
+    @GET("relay/device/{deviceId}/publickey")
     suspend fun getDevicePublicKey(
         @Path("deviceId") deviceId: String
-    ): Response<Map<String, String>>  // {"publicKey": "base64..."}
+    ): Response<RelayPublicKeyResponse>
 
     // ============================================================
     // SESSION MANAGEMENT
@@ -97,7 +97,7 @@ interface RelayApiService {
      * @param request Message with E2E encrypted payload
      * @return Message ID and delivery status
      */
-    @POST("relay/send")
+    @POST("relay/message")
     suspend fun sendMessage(
         @Body request: RelaySendMessageRequest
     ): Response<RelaySendMessageResponse>
@@ -120,10 +120,10 @@ interface RelayApiService {
     /**
      * Acknowledge message receipt (marks as delivered)
      */
-    @POST("relay/messages/{messageId}/ack")
+    @POST("relay/ack")
     suspend fun acknowledgeMessage(
-        @Path("messageId") messageId: String
-    ): Response<Unit>
+        @Body request: RelayAckRequest
+    ): Response<RelayAckResponse>
 
     /**
      * Get specific message by ID

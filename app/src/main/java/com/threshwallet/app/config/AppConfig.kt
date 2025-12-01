@@ -13,7 +13,7 @@ object AppConfig {
     // For emulator: use 10.0.2.2 to access host machine
     // For real device: use your actual machine IP
 //    const val BACKEND_URL = "http://10.0.2.2:8080"  // For emulator
-    const val BACKEND_URL = "http://192.168.100.171:8080"  // For real device
+    const val BACKEND_URL = "http://172.16.53.31:8080"  // For real device
 
     // TSS Configuration
     const val DEFAULT_THRESHOLD = 2

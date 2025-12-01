@@ -223,7 +223,7 @@ class RelayWebSocketClient(
     private fun sendAuth() {
         val authMessage = WsAuthMessage(
             deviceId = deviceId,
-            authToken = authToken
+            token = authToken  // Match Backend: uses "token" field
         )
         sendJson(authMessage)
     }
@@ -238,7 +238,7 @@ class RelayWebSocketClient(
             val baseMessage = baseAdapter.fromJson(text) ?: return
 
             when (baseMessage.type) {
-                WsMessageType.AUTH_RESPONSE -> {
+                WsMessageType.AUTH_RESULT -> {  // Backend uses auth_result
                     val adapter = moshi.adapter(WsAuthResponse::class.java)
                     val response = adapter.fromJson(text)
                     handleAuthResponse(response)

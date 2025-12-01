@@ -34,6 +34,32 @@ data class RelayRegisterResponse(
     @Json(name = "expiresAt") val expiresAt: Long
 )
 
+/**
+ * Response containing device's public key
+ */
+@JsonClass(generateAdapter = true)
+data class RelayPublicKeyResponse(
+    @Json(name = "deviceId") val deviceId: String,
+    @Json(name = "publicKey") val publicKey: String  // X25519 public key, base64
+)
+
+/**
+ * Request to acknowledge message receipt
+ */
+@JsonClass(generateAdapter = true)
+data class RelayAckRequest(
+    @Json(name = "messageId") val messageId: String,
+    @Json(name = "deviceId") val deviceId: String
+)
+
+/**
+ * Response from message acknowledgement
+ */
+@JsonClass(generateAdapter = true)
+data class RelayAckResponse(
+    @Json(name = "success") val success: Boolean
+)
+
 // ============================================================
 // SESSION MANAGEMENT
 // ============================================================
@@ -122,11 +148,11 @@ data class RelayMessagesResponse(
 // ============================================================
 
 /**
- * WebSocket message types
+ * WebSocket message types (matching Backend specification)
  */
 object WsMessageType {
     const val AUTH = "auth"
-    const val AUTH_RESPONSE = "auth_response"
+    const val AUTH_RESULT = "auth_result"  // Backend uses auth_result, not auth_response
     const val SUBSCRIBE = "subscribe"
     const val UNSUBSCRIBE = "unsubscribe"
     const val MESSAGE = "message"
@@ -147,21 +173,21 @@ data class WsMessage(
 )
 
 /**
- * WebSocket authentication message
+ * WebSocket authentication message (matches Backend spec)
  */
 @JsonClass(generateAdapter = true)
 data class WsAuthMessage(
     @Json(name = "type") val type: String = WsMessageType.AUTH,
     @Json(name = "deviceId") val deviceId: String,
-    @Json(name = "authToken") val authToken: String
+    @Json(name = "token") val token: String  // Backend uses "token", not "authToken"
 )
 
 /**
- * WebSocket auth response
+ * WebSocket auth response (matches Backend spec)
  */
 @JsonClass(generateAdapter = true)
 data class WsAuthResponse(
-    @Json(name = "type") val type: String = WsMessageType.AUTH_RESPONSE,
+    @Json(name = "type") val type: String = WsMessageType.AUTH_RESULT,  // Backend uses auth_result
     @Json(name = "success") val success: Boolean,
     @Json(name = "error") val error: String? = null
 )
